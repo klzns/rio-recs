@@ -193,7 +193,12 @@ document.getElementById("langToggle").addEventListener("click", (e) => {
   renderAll();
 });
 
-const savedLang = localStorage.getItem("rio-lang");
-if (savedLang === "pt" || savedLang === "en") state.lang = savedLang;
+const queryLang = new URLSearchParams(window.location.search).get("lang");
+if (queryLang === "pt" || queryLang === "en") {
+  state.lang = queryLang;
+} else {
+  const savedLang = localStorage.getItem("rio-lang");
+  if (savedLang === "pt" || savedLang === "en") state.lang = savedLang;
+}
 
 renderAll();
