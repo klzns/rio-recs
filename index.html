@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rio, por dentro — guia de bares e restaurantes</title>
+<meta name="description" content="A running list of where to eat, drink, and dance in Rio de Janeiro — curated for friends visiting the city." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312302b'/%3E%3Cpath d='M4 20c3-6 6-6 8 0s6 6 8 0 6-6 8 0' fill='none' stroke='%23e8a63b' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+
+/* ---------- fonts ---------- */
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url('assets/fonts/Unbounded-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('assets/fonts/Archivo-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/fonts/IBMPlexMono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('assets/fonts/IBMPlexMono-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('assets/fonts/IBMPlexMono-600.woff2') format('woff2');
+}
+
+/* ---------- tokens ---------- */
+:root {
+  --bg: #EEF2ED;
+  --bg-soft: #E4EAE4;
+  --card: #FFFFFF;
+  --text: #16302B;
+  --text-soft: #4B5850;
+  --text-faint: #7C8B83;
+  --line: rgba(18,48,43,0.13);
+  --pink: #D1356A;
+  --pink-soft: rgba(209,53,106,0.10);
+  --gold: #A6740A;
+  --gold-fill: #E8A63B;
+  --forest: #1F5C4D;
+  --forest-soft: rgba(31,92,77,0.09);
+  --shadow: 0 1px 2px rgba(18,48,43,0.06), 0 8px 24px -12px rgba(18,48,43,0.18);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0B1F1C;
+    --bg-soft: #0F2723;
+    --card: #123330;
+    --text: #E9F1EC;
+    --text-soft: #A7B8B0;
+    --text-faint: #75897F;
+    --line: rgba(233,241,236,0.13);
+    --pink: #F0658F;
+    --pink-soft: rgba(240,101,143,0.14);
+    --gold: #F2B705;
+    --gold-fill: #F2B705;
+    --forest: #6FC1A3;
+    --forest-soft: rgba(111,193,163,0.13);
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 28px -12px rgba(0,0,0,0.55);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1F1C;
+  --bg-soft: #0F2723;
+  --card: #123330;
+  --text: #E9F1EC;
+  --text-soft: #A7B8B0;
+  --text-faint: #75897F;
+  --line: rgba(233,241,236,0.13);
+  --pink: #F0658F;
+  --pink-soft: rgba(240,101,143,0.14);
+  --gold: #F2B705;
+  --gold-fill: #F2B705;
+  --forest: #6FC1A3;
+  --forest-soft: rgba(111,193,163,0.13);
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 28px -12px rgba(0,0,0,0.55);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #EEF2ED;
+  --bg-soft: #E4EAE4;
+  --card: #FFFFFF;
+  --text: #16302B;
+  --text-soft: #4B5850;
+  --text-faint: #7C8B83;
+  --line: rgba(18,48,43,0.13);
+  --pink: #D1356A;
+  --pink-soft: rgba(209,53,106,0.10);
+  --gold: #A6740A;
+  --gold-fill: #E8A63B;
+  --forest: #1F5C4D;
+  --forest-soft: rgba(31,92,77,0.09);
+  --shadow: 0 1px 2px rgba(18,48,43,0.06), 0 8px 24px -12px rgba(18,48,43,0.18);
+  color-scheme: light;
+}
+
+/* ---------- reset ---------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Archivo', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--pink-soft); color: var(--pink); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ---------- layout shell ---------- */
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(1.1rem, 4vw, 2.5rem);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  padding: clamp(2.6rem, 7vw, 4.6rem) 0 clamp(1.6rem, 4vw, 2.2rem);
+  position: relative;
+}
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--forest);
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin-bottom: 1.1em;
+}
+.eyebrow::before {
+  content: "";
+  width: 1.6em;
+  height: 1px;
+  background: var(--forest);
+  opacity: 0.55;
+}
+.hero h1 {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6.6vw, 4.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--pink);
+}
+.hero p.lede {
+  margin-top: 1.15em;
+  max-width: 40em;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8em 2.4em;
+  margin-top: 2em;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.hero-stats .stat b {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.hero-stats .stat span {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7em;
+  max-width: 40em;
+  margin-top: 2em;
+  padding: 0.9em 1.1em;
+  background: var(--pink-soft);
+  border-left: 3px solid var(--pink);
+  border-radius: 8px;
+}
+.callout svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.15em;
+  color: var(--pink);
+}
+.callout p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* wave divider — nods to the Copacabana calçadão pavement */
+.wave {
+  width: 100%;
+  height: 22px;
+  margin-top: clamp(2rem, 5vw, 3rem);
+  display: block;
+}
+.wave path { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.wave path.accent { stroke: var(--pink); stroke-opacity: 0.55; }
+
+/* ---------- controls (sticky) ---------- */
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 0.9rem 0;
+}
+.controls-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.controls-top {
+  display: flex;
+  justify-content: flex-end;
+}
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+}
+.search {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 180px;
+}
+.search input {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.6em 1em 0.6em 2.3em;
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.search input:focus {
+  border-color: var(--forest);
+}
+.search input::placeholder { color: var(--text-faint); }
+.search svg {
+  position: absolute;
+  left: 0.85em;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  stroke: var(--text-faint);
+  pointer-events: none;
+}
+.chips {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.15rem 0.1rem;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text-soft);
+  border-radius: 999px;
+  padding: 0.5em 1em;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.chip:hover { border-color: var(--forest); color: var(--text); }
+.chip:active { transform: scale(0.97); }
+.chip.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+}
+.fav-row { display: flex; }
+.chip.fav { display: inline-flex; align-items: center; gap: 0.4em; }
+.chip.fav svg {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  fill: none;
+  stroke: var(--gold-fill);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.chip.fav.active svg {
+  fill: var(--gold-fill);
+  stroke: var(--gold-fill);
+}
+.lang-toggle {
+  flex: none;
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2em;
+  gap: 0.15em;
+  background: var(--card);
+}
+.lang-toggle button {
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.4em 0.75em;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.lang-toggle button.active {
+  background: var(--forest);
+  color: #fff;
+}
+.lang-toggle button:hover:not(.active) { color: var(--text); }
+
+/* ---------- sections ---------- */
+main { padding-bottom: 5rem; }
+.section {
+  padding-top: clamp(2.4rem, 5vw, 3.4rem);
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75em;
+  margin-bottom: 1.3em;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.8em;
+}
+.section-head h2 {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+}
+.section-head .gloss {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.section-head .count {
+  margin-left: auto;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: 1rem;
+}
+
+/* ---------- card ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.15rem 1.2rem 1.1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  animation: rise 0.35s ease both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card .eyebrow-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+.card-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+}
+.card-title h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+  flex: 1;
+}
+.star {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 0.2em;
+  fill: var(--gold-fill);
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+.badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.32em 0.6em;
+  border-radius: 6px;
+  background: var(--forest-soft);
+  color: var(--forest);
+  white-space: nowrap;
+}
+.badge.hood { background: var(--bg-soft); color: var(--text-soft); }
+.badge.res {
+  background: var(--pink-soft);
+  color: var(--pink);
+}
+.notes {
+  font-size: 0.87rem;
+  font-style: italic;
+  color: var(--text-soft);
+  line-height: 1.45;
+}
+.links {
+  margin-top: auto;
+  padding-top: 0.5em;
+  display: flex;
+  gap: 0.9em;
+  border-top: 1px dashed var(--line);
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text-soft);
+  transition: color 0.12s ease;
+}
+.links a:hover { color: var(--forest); }
+.links a svg { width: 13px; height: 13px; }
+
+/* ---------- empty state ---------- */
+.empty {
+  padding: 4rem 0;
+  text-align: center;
+  color: var(--text-faint);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+}
+
+/* ---------- footer ---------- */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 2.2rem 0 3rem;
+  color: var(--text-faint);
+  font-size: 0.82rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6em;
+}
+footer .mono { font-family: 'IBM Plex Mono', monospace; }
+
+/* ---------- focus ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .section-head { flex-wrap: wrap; }
+  .section-head .count { margin-left: 0; }
+}
+
+@media (max-width: 420px) {
+  .lang-toggle button {
+    padding: 0.4em 0.6em;
+    font-size: 0.64rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="heroTitle"></h1>
+    <p class="lede" id="heroLede"></p>
+    <div class="hero-stats" id="heroStats"></div>
+    <div class="callout" id="sidewalkNote">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
+      <p></p>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
+    <path class="accent" d="M0 11 C 25 1, 75 1, 100 11 S 175 21, 200 11 S 275 1, 300 11 S 375 21, 400 11" />
+    <path d="M0 15 C 25 5, 75 5, 100 15 S 175 25, 200 15 S 275 5, 300 15 S 375 25, 400 15" />
+  </svg>
+</header>
+
+<div class="controls">
+  <div class="wrap controls-inner">
+    <div class="controls-top">
+      <div class="lang-toggle" id="langToggle">
+        <button data-lang="pt">Português</button>
+        <button data-lang="en">English</button>
+      </div>
+    </div>
+    <div class="controls-row">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" autocomplete="off" />
+      </div>
+    </div>
+    <div class="chips" id="chipRow"></div>
+    <div class="fav-row">
+      <button class="chip fav" id="favChip"></button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+
+<footer class="wrap">
+  <span id="footerNote"></span>
+  <span class="mono" id="updatedStamp"></span>
+</footer>
+
+<script id="data" type="application/json">[{"category":"Bares","name":"Deja Vu","starred":true,"instagram":"https://www.instagram.com/dejavu_rio/","maps":"https://maps.app.goo.gl/aSnzHGL2ACrbd9ht9","neighborhood":"Glória","reservation":false,"type_en":"bar / cocktails","type_pt":"bar/coquetéis","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"Order the roastbeef and a Bramble or wine.","notes_pt":"Peça o roastbeef e um Bramble ou vinho."},{"category":"Bares","name":"Blue Blazer","starred":false,"instagram":"https://www.instagram.com/blueblazeroficial/","maps":"https://maps.app.goo.gl/w8W6PNAWyHSvik7o7","neighborhood":"Botafogo","reservation":false,"type_en":"cocktails","type_pt":"coquetéis","vibe_en":"cocktails","vibe_pt":"coquetéis","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Bares","name":"Destilaria Maravilha","starred":false,"instagram":"https://www.instagram.com/destilariamaravilha/","maps":"https://maps.app.goo.gl/c86E4ELXsX1EqNET8","neighborhood":"Centro","reservation":false,"type_en":"bar / cocktails","type_pt":"bar/coquetéis","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Bares","name":"111 Music Bar","starred":false,"instagram":"https://www.instagram.com/111musicbar/","maps":"https://maps.app.goo.gl/izCy6CKQ9DrQHqtn7","neighborhood":"Copacabana","reservation":false,"type_en":"bar","type_pt":"bar","vibe_en":"cocktails","vibe_pt":"coquetéis","subcategory_en":"","subcategory_pt":"","notes_en":"Haru sushi shares the same address.","notes_pt":"Haru no mesmo local"},{"category":"Bares","name":"Acervo Bar","starred":false,"instagram":"https://www.instagram.com/acervobar/","maps":"https://maps.app.goo.gl/5PjJBZzFqy7M1L8j9","neighborhood":"Centro","reservation":false,"type_en":"bar","type_pt":"bar","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"Really cool spot, right next to the Museu do Amanhã.","notes_pt":"Local muito legal. Ao lado do Museu do Amanhã."},{"category":"Bares","name":"Bar Urca","starred":false,"instagram":"https://www.instagram.com/barurca/","maps":"https://maps.app.goo.gl/8yM1CwvpYkKPg4Cz7","neighborhood":"Urca","reservation":false,"type_en":"boteco (classic bar)","type_pt":"boteco","vibe_en":"sunset views","vibe_pt":"pôr do sol","subcategory_en":"","subcategory_pt":"","notes_en":"Order the bolinho de bacalhau (codfish fritters) and have a beer on the seawall watching the sunset.","notes_pt":"Pedir bolinho de bacalhau e tomar cerveja na mureta vendo o por do sol."},{"category":"Bares","name":"Belmonte Ipanema","starred":false,"instagram":"https://www.instagram.com/boteco_belmonte","maps":"https://maps.app.goo.gl/jrjtv5jeYwwYoHog6","neighborhood":"Ipanema","reservation":false,"type_en":"boteco (classic bar)","type_pt":"boteco","vibe_en":"casual","vibe_pt":"descontraído","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Bares","name":"Botica","starred":true,"instagram":"https://instagram.com/obarbotica","maps":"https://maps.app.goo.gl/93NbirPh4Gv9r1pm8","neighborhood":"Botafogo","reservation":false,"type_en":"bar","type_pt":"bar","vibe_en":"pub crawl","vibe_pt":"pub crawl","subcategory_en":"Botafogo pub crawl","subcategory_pt":"Pub crawl em Botafogo","notes_en":"","notes_pt":""},{"category":"Bares","name":"Fala Bar","starred":false,"instagram":"https://www.instagram.com/fala.bar","maps":"https://maps.app.goo.gl/ATRMHenRsHAuEE8w7","neighborhood":"Botafogo","reservation":false,"type_en":"bar","type_pt":"bar","vibe_en":"pub crawl","vibe_pt":"pub crawl","subcategory_en":"Botafogo pub crawl","subcategory_pt":"Pub crawl em Botafogo","notes_en":"","notes_pt":""},{"category":"Bares","name":"Macuna","starred":false,"instagram":"https://www.instagram.com/macunaarte/","maps":"https://maps.app.goo.gl/osXPR1MkUpv9vd8PA","neighborhood":"Botafogo","reservation":false,"type_en":"bar","type_pt":"bar","vibe_en":"pub crawl","vibe_pt":"pub crawl","subcategory_en":"Botafogo pub crawl","subcategory_pt":"Pub crawl em Botafogo","notes_en":"","notes_pt":""},{"category":"Bares","name":"Chanchada","starred":true,"instagram":"https://www.instagram.com/chanchadabar/","maps":"https://maps.app.goo.gl/MSJ4WaSguxm41kLfA","neighborhood":"Botafogo","reservation":false,"type_en":"bar","type_pt":"bar","vibe_en":"pub crawl","vibe_pt":"pub crawl","subcategory_en":"Botafogo pub crawl","subcategory_pt":"Pub crawl em Botafogo","notes_en":"Dua Lipa was here.","notes_pt":"Dua Lipa foi"},{"category":"Bares","name":"Canastra Rosé","starred":false,"instagram":"https://www.instagram.com/canastrarose/","maps":"https://maps.app.goo.gl/wR1R73toTpKyy5WN7","neighborhood":"Botafogo","reservation":false,"type_en":"wine bar","type_pt":"bar de vinhos","vibe_en":"pub crawl","vibe_pt":"pub crawl","subcategory_en":"Botafogo pub crawl","subcategory_pt":"Pub crawl em Botafogo","notes_en":"","notes_pt":""},{"category":"Bares","name":"Calma","starred":false,"instagram":"https://www.instagram.com/calma.tocalma/","maps":"https://maps.app.goo.gl/rhiHRdpk3ZVotzKv9","neighborhood":"Botafogo","reservation":false,"type_en":"bar","type_pt":"bar","vibe_en":"pub crawl","vibe_pt":"pub crawl","subcategory_en":"Botafogo pub crawl","subcategory_pt":"Pub crawl em Botafogo","notes_en":"","notes_pt":""},{"category":"Bares","name":"Quartinho","starred":false,"instagram":"https://www.instagram.com/quartinhobar/","maps":"https://maps.app.goo.gl/gg2NVgS4Sv1cgD21A","neighborhood":"Botafogo","reservation":false,"type_en":"bar","type_pt":"bar","vibe_en":"pub crawl","vibe_pt":"pub crawl","subcategory_en":"Botafogo pub crawl","subcategory_pt":"Pub crawl em Botafogo","notes_en":"","notes_pt":""},{"category":"Sambas","name":"Bar do Omar","starred":false,"instagram":"https://www.instagram.com/bardoomar/","maps":"https://maps.app.goo.gl/n3fDyuXWTdHhAqJQ8","neighborhood":"Santo Cristo","reservation":false,"type_en":"samba","type_pt":"samba","vibe_en":"live music","vibe_pt":"música ao vivo","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Sambas","name":"Beco do Rato","starred":false,"instagram":"https://www.instagram.com/becodorato/","maps":"https://maps.app.goo.gl/hBA8RuuWCTzk4okX9","neighborhood":"Lapa","reservation":false,"type_en":"samba","type_pt":"samba","vibe_en":"live music","vibe_pt":"música ao vivo","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Sambas","name":"Samba dos Guimarães","starred":false,"instagram":"https://www.instagram.com/sambadosguimaraes/","maps":"https://maps.app.goo.gl/TVvSuTYtP6wEEnpd7","neighborhood":"Santa Teresa","reservation":false,"type_en":"samba","type_pt":"samba","vibe_en":"live music","vibe_pt":"música ao vivo","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Restaurantes","name":"Tregua","starred":true,"instagram":"https://www.instagram.com/tregua.cozinha/","maps":"https://maps.app.goo.gl/uPsj4Rq613kuC6yH8","neighborhood":"Flamengo","reservation":true,"type_en":"restaurant","type_pt":"restaurante","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Restaurantes","name":"Clan BBQ","starred":true,"instagram":"https://www.instagram.com/clanbbq/","maps":"https://maps.app.goo.gl/7ATKZwHuWSz924CM9","neighborhood":"Leblon","reservation":false,"type_en":"burgers / bbq","type_pt":"hambúrguer/churrasco","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"Absurd burger — also does great steaks. Reservation recommended.","notes_pt":"hamburguer absurdo. Tambem tem carnes. Reserva recomendada."},{"category":"Restaurantes","name":"Lazy","starred":false,"instagram":"https://www.instagram.com/theslowbakery/","maps":"https://maps.app.goo.gl/MXQKwg7L9wpsT52P8","neighborhood":"Botafogo","reservation":false,"type_en":"restaurant","type_pt":"restaurante","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"The Slow Bakery's restaurant.","notes_pt":"restaurante da Slow Bakery"},{"category":"Restaurantes","name":"Broto Pizza","starred":false,"instagram":"https://www.instagram.com/broto.pizza/","maps":"https://maps.app.goo.gl/RoRZ6NAhSX1kL1sF9","neighborhood":"Botafogo","reservation":false,"type_en":"pizza","type_pt":"pizza","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Restaurantes","name":"Nola","starred":false,"instagram":"https://www.instagram.com/nolarestaurante/","maps":"https://maps.app.goo.gl/eSQwW7KMnFj18kWx5","neighborhood":"Leblon","reservation":false,"type_en":"restaurant","type_pt":"restaurante","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Restaurantes","name":"Babboo Osteria","starred":false,"instagram":"https://www.instagram.com/babboosteria","maps":"https://maps.app.goo.gl/YBE1coQLtp72zBpg8","neighborhood":"Ipanema","reservation":false,"type_en":"italian","type_pt":"italiana","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Restaurantes","name":"Canton","starred":false,"instagram":"https://www.instagram.com/canton.br/","maps":"https://maps.app.goo.gl/sh6HFJASLk3fxTer8","neighborhood":"Copacabana","reservation":false,"type_en":"chinese","type_pt":"chinesa","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Restaurantes","name":"Canastra Bistro","starred":false,"instagram":"https://www.instagram.com/canastra.bistro/","maps":"https://maps.app.goo.gl/1JKW4E6h4Z9D8Qht5","neighborhood":"Botafogo","reservation":false,"type_en":"bistro","type_pt":"bistrô","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Restaurantes","name":"Lima","starred":false,"instagram":"https://www.instagram.com/limacozinhaperuana.br/","maps":"https://maps.app.goo.gl/wHs3uMRYDHA8WjqJA","neighborhood":"Botafogo","reservation":false,"type_en":"peruvian","type_pt":"peruana","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Restaurantes","name":"Lilia","starred":false,"instagram":"https://www.instagram.com/lilia.restaurante/","maps":"https://maps.app.goo.gl/fuoQNVcqthcFJLY27","neighborhood":"Centro","reservation":false,"type_en":"restaurant","type_pt":"restaurante","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Carnes","name":"Assador Rio","starred":true,"instagram":"https://www.instagram.com/assadorbr/","maps":"https://maps.app.goo.gl/NEoQGDragNazy5hS9","neighborhood":"Flamengo","reservation":false,"type_en":"steakhouse","type_pt":"churrascaria","vibe_en":"all-you-can-eat","vibe_pt":"rodízio","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Carnes","name":"Clan BBQ","starred":false,"instagram":"https://www.instagram.com/clanbbq/","maps":"https://maps.app.goo.gl/7ATKZwHuWSz924CM9","neighborhood":"Leblon","reservation":false,"type_en":"burgers / bbq","type_pt":"hambúrguer/churrasco","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"Reservation recommended.","notes_pt":"Reserva recomendada."},{"category":"Sushi","name":"Sushi Leblon","starred":false,"instagram":"https://instagram.com/sushileblon","maps":"https://maps.app.goo.gl/GbZCQ7aD6oePXbNCA","neighborhood":"Leblon","reservation":false,"type_en":"sushi","type_pt":"sushi","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Sushi","name":"Gurumê","starred":false,"instagram":"https://www.instagram.com/gurume_oficial/","maps":"https://maps.app.goo.gl/XFXoNfhoPBc95FCF6","neighborhood":"Botafogo, Ipanema, Leblon","reservation":false,"type_en":"sushi / japanese","type_pt":"sushi/japonesa","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Sushi","name":"Hatch","starred":false,"instagram":"https://www.instagram.com/restaurantehatch/","maps":"https://maps.app.goo.gl/xwwC9avxfMfT97BG8","neighborhood":"Botafogo","reservation":false,"type_en":"sushi / japanese","type_pt":"sushi/japonesa","vibe_en":"all-you-can-eat","vibe_pt":"rodízio","subcategory_en":"","subcategory_pt":"","notes_en":"rodizio","notes_pt":"rodizio"},{"category":"Sushi","name":"Haru","starred":false,"instagram":"https://www.instagram.com/harusushirj/","maps":"https://maps.app.goo.gl/A3GiRuEDTxDEAmCt9","neighborhood":"Copacabana","reservation":false,"type_en":"sushi","type_pt":"sushi","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"111 Music Bar shares the same address.","notes_pt":"111 Music bar no mesmo local"},{"category":"Brunch","name":"Slow Bakery / Lazy","starred":false,"instagram":"https://www.instagram.com/theslowbakery/","maps":"https://maps.app.goo.gl/RABLfuzkdcxTX8ZaA","neighborhood":"Botafogo","reservation":false,"type_en":"brunch / bakery","type_pt":"brunch/padaria","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Brunch","name":"Dainer","starred":false,"instagram":"https://instagram.com/dainer.restaurante","maps":"https://maps.app.goo.gl/3mi2kkEw33yF8Bmu5","neighborhood":"Botafogo","reservation":false,"type_en":"brunch","type_pt":"brunch","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Brunch","name":"Chora Café","starred":false,"instagram":"https://www.instagram.com/choracafe/","maps":"https://maps.app.goo.gl/Uicq5ZX2ushJy7416","neighborhood":"Botafogo","reservation":false,"type_en":"brunch","type_pt":"brunch","vibe_en":"","vibe_pt":"","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Boate/Balada","name":"D-Edge","starred":false,"instagram":"https://www.instagram.com/dedgeclubrio/","maps":"https://maps.app.goo.gl/5NdENDqy4xwJARNn9","neighborhood":"Centro","reservation":false,"type_en":"club","type_pt":"balada","vibe_en":"techno","vibe_pt":"techno","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""},{"category":"Boate/Balada","name":"Fonte Rio","starred":false,"instagram":"https://instagram.com/fonte_rio","maps":"https://maps.app.goo.gl/boq4siwt2iCRwfFL6","neighborhood":"Botafogo","reservation":false,"type_en":"club","type_pt":"balada","vibe_en":"alternative","vibe_pt":"alternativa","subcategory_en":"","subcategory_pt":"","notes_en":"","notes_pt":""}]</script>
+<script id="translations" type="application/json">{"en":{"eyebrow":"Breno & Carol's guide · Rio de Janeiro","heroTitle":"Where to eat<br>and drink in <em>Rio</em>","heroLede":"A running list of bars, restaurants, and late nights I've actually gone back to — curated for friends visiting the city. Search, filter by category, or jump straight to the <strong>★ starred</strong> favorites.","searchPlaceholder":"Search by name, neighborhood, type…","all":"All","favorites":"Favorites","reservation":"reservation required","maps":"Maps","empty":"Nothing here — try another search or filter.","sidewalkNote":"Rio is famous for hanging out in the sidewalk! Expect and enjoy this!","footer":"Made by hand for whoever's visiting. Double-check hours and reservations before heading out.","statSpots":"spots","statCategories":"categories","statNeighborhoods":"neighborhoods"},"pt":{"eyebrow":"Guia do Breno & da Carol · Rio de Janeiro","heroTitle":"Onde comer<br>e beber no <em>Rio</em>","heroLede":"Uma lista viva dos bares, restaurantes e baladas pra onde eu sempre volto — feita para os amigos que vêm visitar a cidade. Busque, filtre por categoria ou vá direto aos <strong>★ favoritos</strong>.","searchPlaceholder":"Buscar por nome, bairro, tipo…","all":"Tudo","favorites":"Favoritos","reservation":"reserva necessária","maps":"Mapa","empty":"Nada por aqui — tente outra busca ou filtro.","sidewalkNote":"O Rio é famoso por curtir na calçada! Espere por isso e aproveite!","footer":"Feito à mão para quem vem visitar. Confirme horários e reservas antes de sair.","statSpots":"lugares","statCategories":"categorias","statNeighborhoods":"bairros"}}</script>
+<script id="category-labels" type="application/json">{"Bares":{"en":"Bars","pt":"Bares"},"Sambas":{"en":"Samba","pt":"Sambas"},"Restaurantes":{"en":"Restaurants","pt":"Restaurantes"},"Carnes":{"en":"Steakhouses","pt":"Carnes"},"Sushi":{"en":"Sushi","pt":"Sushi"},"Brunch":{"en":"Brunch","pt":"Brunch"},"Boate/Balada":{"en":"Nightlife","pt":"Boate/Balada"}}</script>
+<script>
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const TRANSLATIONS = JSON.parse(document.getElementById("translations").textContent);
+const CATEGORY_LABELS = JSON.parse(document.getElementById("category-labels").textContent);
+
+const CATEGORY_ORDER = Object.keys(CATEGORY_LABELS).filter((c) => DATA.some((d) => d.category === c));
+
+const state = {
+  query: "",
+  category: "all",
+  favOnly: false,
+  lang: (navigator.language || "").toLowerCase().startsWith("pt") ? "pt" : "en",
+};
+
+function normalize(s) {
+  return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+const ICONS = {
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7.4 7-12.5A7 7 0 1 0 5 9.5C5 14.6 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.4"/></svg>',
+  star: '<svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.3 6.9.7-5.2 4.7 1.5 6.8L12 17.6 5.9 21l1.5-6.8L2.2 9.5l6.9-.7z"/></svg>',
+};
+
+function igHandle(url) {
+  try {
+    const u = new URL(url);
+    return "@" + u.pathname.replace(/\//g, "");
+  } catch {
+    return "instagram";
+  }
+}
+
+function t(key) {
+  return TRANSLATIONS[state.lang][key];
+}
+function field(item, base) {
+  return item[`${base}_${state.lang}`];
+}
+
+function cardHTML(item) {
+  const type = field(item, "type");
+  const vibe = field(item, "vibe");
+  const sub = field(item, "subcategory");
+  const notes = field(item, "notes");
+
+  const badges = [];
+  if (item.neighborhood) badges.push(`<span class="badge hood">${item.neighborhood}</span>`);
+  if (type) badges.push(`<span class="badge">${type}</span>`);
+  if (vibe && vibe.toLowerCase() !== type.toLowerCase()) badges.push(`<span class="badge">${vibe}</span>`);
+  if (item.reservation) badges.push(`<span class="badge res">${t("reservation")}</span>`);
+
+  return `
+    <article class="card">
+      ${sub ? `<div class="eyebrow-sub">${sub}</div>` : ""}
+      <div class="card-title">
+        <h3>${item.name}</h3>
+        ${item.starred ? ICONS.star : ""}
+      </div>
+      ${badges.length ? `<div class="badges">${badges.join("")}</div>` : ""}
+      ${notes ? `<p class="notes">${notes}</p>` : ""}
+      <div class="links">
+        ${item.instagram ? `<a href="${item.instagram}" target="_blank" rel="noopener">${igHandle(item.instagram)}</a>` : ""}
+        ${item.maps ? `<a href="${item.maps}" target="_blank" rel="noopener">${ICONS.pin}${t("maps")}</a>` : ""}
+      </div>
+    </article>
+  `;
+}
+
+function matches(item) {
+  if (state.favOnly && !item.starred) return false;
+  if (state.category !== "all" && item.category !== state.category) return false;
+  if (state.query) {
+    const hay = normalize(
+      [
+        item.name,
+        item.neighborhood,
+        item.type_en,
+        item.type_pt,
+        item.vibe_en,
+        item.vibe_pt,
+        item.notes_en,
+        item.notes_pt,
+        item.subcategory_en,
+        item.subcategory_pt,
+      ].join(" ")
+    );
+    if (!hay.includes(normalize(state.query))) return false;
+  }
+  return true;
+}
+
+function render() {
+  const main = document.getElementById("main");
+  const filtered = DATA.filter(matches);
+
+  if (!filtered.length) {
+    main.innerHTML = `<div class="empty">${t("empty")}</div>`;
+    return;
+  }
+
+  let html = "";
+  for (const cat of CATEGORY_ORDER) {
+    const items = filtered.filter((d) => d.category === cat);
+    if (!items.length) continue;
+    const label = CATEGORY_LABELS[cat] || {};
+    const otherLang = state.lang === "pt" ? "en" : "pt";
+    html += `
+      <section class="section">
+        <div class="section-head">
+          <h2>${label[state.lang] || cat}</h2>
+          ${label[otherLang] ? `<span class="gloss">${label[otherLang]}</span>` : ""}
+          <span class="count">${items.length}</span>
+        </div>
+        <div class="grid">${items.map(cardHTML).join("")}</div>
+      </section>
+    `;
+  }
+  main.innerHTML = html;
+}
+
+function renderChips() {
+  const row = document.getElementById("chipRow");
+  const chips = [`<button class="chip${state.category === "all" ? " active" : ""}" data-cat="all">${t("all")}</button>`];
+  for (const cat of CATEGORY_ORDER) {
+    const label = CATEGORY_LABELS[cat] || {};
+    chips.push(`<button class="chip${state.category === cat ? " active" : ""}" data-cat="${cat}">${label[state.lang] || cat}</button>`);
+  }
+  row.innerHTML = chips.join("");
+
+  row.querySelectorAll(".chip[data-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.category = btn.dataset.cat;
+      row.querySelectorAll(".chip[data-cat]").forEach((b) => b.classList.toggle("active", b === btn));
+      render();
+    });
+  });
+}
+
+function renderFav() {
+  const favChip = document.getElementById("favChip");
+  favChip.innerHTML = `${ICONS.star}${t("favorites")}`;
+  favChip.classList.toggle("active", state.favOnly);
+}
+
+function renderStats() {
+  const total = DATA.length;
+  const cats = CATEGORY_ORDER.length;
+  const hoods = new Set(DATA.map((d) => d.neighborhood).filter(Boolean)).size;
+  const stats = document.getElementById("heroStats");
+  stats.innerHTML = `
+    <div class="stat"><b>${total}</b><span>${t("statSpots")}</span></div>
+    <div class="stat"><b>${cats}</b><span>${t("statCategories")}</span></div>
+    <div class="stat"><b>${hoods}</b><span>${t("statNeighborhoods")}</span></div>
+  `;
+}
+
+function renderStatic() {
+  document.documentElement.lang = state.lang === "pt" ? "pt-BR" : "en";
+  document.getElementById("eyebrow").textContent = t("eyebrow");
+  document.getElementById("heroTitle").innerHTML = t("heroTitle");
+  document.getElementById("heroLede").innerHTML = t("heroLede");
+  document.querySelector("#sidewalkNote p").textContent = t("sidewalkNote");
+  document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+  document.getElementById("footerNote").textContent = t("footer");
+  document.querySelectorAll(".lang-toggle button").forEach((b) => {
+    b.classList.toggle("active", b.dataset.lang === state.lang);
+  });
+}
+
+function renderAll() {
+  renderStatic();
+  renderFav();
+  renderChips();
+  renderStats();
+  render();
+}
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  state.query = e.target.value;
+  render();
+});
+
+document.getElementById("favChip").addEventListener("click", (e) => {
+  state.favOnly = !state.favOnly;
+  e.currentTarget.classList.toggle("active", state.favOnly);
+  render();
+});
+
+document.getElementById("langToggle").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-lang]");
+  if (!btn || btn.dataset.lang === state.lang) return;
+  state.lang = btn.dataset.lang;
+  localStorage.setItem("rio-lang", state.lang);
+  renderAll();
+});
+
+const savedLang = localStorage.getItem("rio-lang");
+if (savedLang === "pt" || savedLang === "en") state.lang = savedLang;
+
+renderAll();
+
+</script>
+</body>
+</html>
